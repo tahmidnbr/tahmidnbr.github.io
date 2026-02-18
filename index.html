@@ -263,7 +263,43 @@
             opacity: 0;
             transform: translateX(20px);
         }
-        
+
+        /* ── TECH STACK ── */
+
+        .tech-stack {
+            margin-top: 2.5rem;
+            padding-left: 24%;
+        }
+
+        .tech-label {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: #555;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .tech-icons {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tech-icons img {
+            width: 22px;
+            height: 22px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            filter: brightness(0) invert(1); /* makes icons white for dark bg */
+        }
+
+        .tech-icons img:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
         /* ── RESPONSIVE ── */
         @media (max-width: 1100px) {
             .profile-container {
@@ -330,6 +366,7 @@
 
         <!-- panel-right -->
         <div class="panel-right">
+
             <h3 class="side-heading">ENGINEERED<br>WITH<br>INTENTION</h3>
             <div class="page-counter" id="page-counter">01 / 06</div>
             <img id="featuredImg" class="featured-img" src="" alt="Project preview">
@@ -339,6 +376,17 @@
                 <button class="arrow-btn" id="prevBtn"><i data-lucide="chevron-left"></i></button>
                 <button class="arrow-btn" id="nextBtn"><i data-lucide="chevron-right"></i></button>
             </div>
+            <div class="tech-stack">
+                <span class="tech-label">TECH STACK</span>
+                <div class="tech-icons">
+                    <img src="https://cdn.simpleicons.org/kotlin" alt="Kotlin">
+                    <img src="https://cdn.simpleicons.org/jetpackcompose" alt="Jetpack Compose">
+                    <img src="https://cdn.simpleicons.org/sqlite" alt="SQLite">
+                    <img src="https://cdn.simpleicons.org/django" alt="Django">
+                    <img src="https://cdn.simpleicons.org/github" alt="GitHub">
+                </div>
+            </div>
+
         </div>
 
     </header>
@@ -351,49 +399,86 @@
         const introText = document.getElementById('introText');
         let current = 0;
         const projects = [
-            { name: "RACKSWELL - INVENTORY MANAGER",    desc: "A custom Android interface concept pushing the boundaries of mobile UX.", img: "https://picsum.photos/seed/nexus/600/338" },
-            { name: "BREWDHAKA - ORDER A COFFEE",    desc: "Premium fintech wallet with seamless payment flows and biometric auth.", img: "https://picsum.photos/seed/aura/600/338" },
-            { name: "LOCATION TRACKER", desc: "Cinematic camera app with professional-grade API integration.", img: "https://picsum.photos/seed/ghost/600/338" },
+            { 
+                name: "RACKSWELL - INVENTORY MANAGER",
+                desc: "A custom Android interface concept pushing the boundaries of mobile UX.",
+                img: "https://picsum.photos/seed/nexus/600/338",
+                tech: [
+                    { src: "https://cdn.simpleicons.org/kotlin", alt: "Kotlin" },
+                    { src: "https://cdn.simpleicons.org/jetpackcompose", alt: "Jetpack Compose" },
+                    { src: "https://cdn.simpleicons.org/sqlite", alt: "SQLite" },
+                    { src: "https://cdn.simpleicons.org/github", alt: "GitHub" }
+                ]
+            },
+            { 
+                name: "BREWDHAKA - ORDER A COFFEE",
+                desc: "Premium fintech wallet with seamless payment flows and biometric auth.",
+                img: "https://picsum.photos/seed/aura/600/338",
+                tech: [
+                    { src: "https://cdn.simpleicons.org/kotlin", alt: "Kotlin" },
+                    { src: "https://cdn.simpleicons.org/django", alt: "Django" },                   
+                    { src: "https://cdn.simpleicons.org/sqlite", alt: "SQLite" },
+                    { src: "https://cdn.simpleicons.org/github", alt: "GitHub" },
+                    { src: "https://cdn.simpleicons.org/jetpackcompose", alt: "Jetpack Compose" }
+                ]
+            },
+            { 
+                name: "LOCATION TRACKER",
+                desc: "Cinematic camera app with professional-grade API integration.",
+                img: "https://picsum.photos/seed/ghost/600/338",
+                tech: [
+                    { src: "https://cdn.simpleicons.org/kotlin", alt: "Kotlin" },
+                    { src: "https://cdn.simpleicons.org/jetpackcompose", alt: "Jetpack Compose" },
+                    { src: "https://cdn.simpleicons.org/googlemaps", alt: "Google Maps" },
+                    { src: "https://cdn.simpleicons.org/firebase", alt: "Firebase" },
+                ]
+            },
         ];
+
         const total  = projects.length
 
         const featuredImg = document.getElementById('featuredImg');
+
+        const techIconsEl = document.querySelector('.tech-icons'); // add above goTo
 
         function goTo(index) {
             if (index < 0 || index >= total) return;
             const direction = index > current ? 1 : -1;
             current = index;
 
-            const els = [featuredImg, appName, introText];
+            const els = [featuredImg, appName, introText, techIconsEl];
 
-            // slide out to the left or right depending on direction
             els.forEach(el => {
                 el.style.opacity = '0';
                 el.style.transform = `translateX(${direction * -20}px)`;
             });
 
             setTimeout(() => {
-                // update content
-                counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-                appName.textContent = projects[current].name;
+                counter.textContent   = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+                appName.textContent   = projects[current].name;
                 introText.textContent = projects[current].desc;
-                featuredImg.src = projects[current].img;
-                featuredImg.alt = projects[current].name;
+                featuredImg.src       = projects[current].img;
+                featuredImg.alt       = projects[current].name;
+
+                // swap tech icons
+                techIconsEl.innerHTML = projects[current].tech
+                    .map(t => `<img src="${t.src}" alt="${t.alt}" title="${t.alt}">`)
+                    .join('');
+
                 document.getElementById('prevBtn').style.opacity = current === 0 ? '0.2' : '1';
                 document.getElementById('nextBtn').style.opacity = current === total - 1 ? '0.2' : '1';
 
-                // snap to opposite side, then slide in
                 els.forEach(el => {
                     el.style.transition = 'none';
-                    el.style.transform = `translateX(${direction * 20}px)`;
+                    el.style.transform  = `translateX(${direction * 20}px)`;
                 });
 
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         els.forEach(el => {
                             el.style.transition = '';
-                            el.style.opacity = '1';
-                            el.style.transform = 'translateX(0)';
+                            el.style.opacity    = '1';
+                            el.style.transform  = 'translateX(0)';
                         });
                     });
                 });
